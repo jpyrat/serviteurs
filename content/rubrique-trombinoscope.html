@@ -21,7 +21,7 @@
 	<div class="avec-margin-top avec-margin-bottom avec-padding-bottom flexbox-center-top">
 	<BOUCLE_a(ARTICLES){id_rubrique}{!par date}>
 		#SET{colorT,colorOurs}#SET{lieuxT,''}<BOUCLE_color(MOTS){id_groupe=35}{id_article}{0,1}>#SET{colorT,(#DESCRIPTIF|textebrut)}#SET{lieuxT,#TITRE}</BOUCLE_color>
-		<BOUCLE_FrereTrombine(AUTEURS){id_article}{0,1}>
+		<BOUCLE_FrereTrombine(AUTEURS){id_article}{affichagepublic=on}{0,1}>
 		[(#SET{latrombine,[(#LOGO_ARTICLE|sinon{#LOGO_AUTEUR}|focusimage{150,152,center})]})]
 		[(#SET{trombine,[(#GET{latrombine}|extraire_attribut{src}|timestamp)]})]
 		[(#SET{trombinenb,[(#GET{latrombine}|image_nb|extraire_attribut{src}|timestamp)]})]
@@ -34,7 +34,7 @@
 				<h2 class="avec-padding-right avec-padding-left texte-blanc">#TITRE</h2>
 				[<h3 class="avec-padding-right avec-padding-left texte-blanc">(#GET{lieuxT})</h3>]
 			</a>
-			<BOUCLE_Frere(AUTEURS){id_article}{0,1}>
+			<BOUCLE_Frere(AUTEURS){id_article}{affichagepublic=on}{0,1}>
 			<a href="#URL_AUTEUR" class="texte-blanc" title="Contacter[ (#TITRE|attribut_html)]"><span class="icon icon-envelope icon-fw icon-lg"></span></a>
 			</BOUCLE_Frere>
 		</article>

@@ -63,7 +63,7 @@
 
 						#SET{lesauteurs, #ARRAY}
 						<BOUCLE_ArticlesAuteurs(ARTICLES){branche}{mots?}{recherche?}{id_auteur?}>
-						<BOUCLE_Auteurs(AUTEURS){id_article}{doublons}>
+						<BOUCLE_Auteurs(AUTEURS){id_article}{affichagepublic=on}{doublons}>
 						#SET{lesauteurs, #GET{lesauteurs}|push{#ID_AUTEUR}}
 						</BOUCLE_Auteurs>
 						</BOUCLE_ArticlesAuteurs>
@@ -72,7 +72,7 @@
 								<div class="avec-padding">
 									<select name="id_auteur" onchange='this.form.submit();'>
 										<option title="Menu de sélection" value="">Tous les prédicateurs</option>
-										<BOUCLE_ListeAuteurs(AUTEURS){id_auteur IN #GET{lesauteurs}}{par nom}>
+										<BOUCLE_ListeAuteurs(AUTEURS){id_auteur IN #GET{lesauteurs}}{affichagepublic=on}{par nom}>
 										<option value="#ID_AUTEUR"[(#ID_AUTEUR|=={#ENV{id_auteur}}|oui) selected="selected"]>#NOM <BOUCLE_CompteArticlesAuteur(ARTICLES){branche}{id_auteur=#ID_AUTEUR}{mots?}{recherche?}{id_auteur?}{pagination 1}>(#GRAND_TOTAL)</BOUCLE_CompteArticlesAuteur></option>
 										</BOUCLE_ListeAuteurs>
 									</select>

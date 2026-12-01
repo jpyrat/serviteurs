@@ -38,7 +38,7 @@
 		  </B_mp3>
         </div>
         <div class="large-4 medium-3 columns">
-          <BOUCLE_auteur(AUTEURS){id_article}>
+          <BOUCLE_auteur(AUTEURS){id_article}{affichagepublic=on}>
           <div class="fiche row avec-padding-bottom">
             [(#REM) portrait de 200px de large ]
             [<figure class="large-6 columns sans-margin avec-margin-top text-center medium-text-left">
@@ -98,7 +98,7 @@
       </section>
     </div>
 	</B_HomeliesMemeDimanche>
-	
+
   </aside>
 
   <INCLURE{fond=inclure/documents,env} />

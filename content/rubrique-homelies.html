@@ -24,8 +24,8 @@
 				<div class="large-4 medium-6 columns">
 					<div class="logo-content #GET{couleur}"[ style="background-image: url((#LOGO_ARTICLE|focusimage{370,234,center}|extraire_attribut{src})); background-size: cover;"]>
 						<p class="font-size-130 texte-blanc avec-padding">[(#CHAPO|ptobr)]</p>
-						
-						
+
+
 					</div>
 				</div>
 				<div class="large-8 medium-6 columns medium-text-left flexbox-wrap-space-between">
@@ -35,7 +35,7 @@
 								<span class="chevron icon-chevron-thin-right show-for-large"></span>
 							</a>
 						</h2>
-						<p class="sans-padding"><BOUCLE_aut(AUTEURS){id_article}>[(#NOM) - ]</BOUCLE_aut>[(#DATE*|affdate)]</p>
+						<p class="sans-padding"><BOUCLE_aut(AUTEURS){id_article}{affichagepublic=on}>[(#NOM) - ]</BOUCLE_aut>[(#DATE*|affdate)]</p>
 					</header>
 					<footer class="player-mp3 avec-padding-bottom">
 						<BOUCLE_mp3(DOCUMENTS){id_article}{extension==mp3}>

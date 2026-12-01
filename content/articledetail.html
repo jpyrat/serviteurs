@@ -37,13 +37,13 @@
 						<div class="player-mp3 avec-padding-bottom">
 							<BOUCLE_mp3(DOCUMENTS){id_article}{extension==mp3}{par num titre}>
 							#MODELE{emb,skin=ted,hauteur=85}
-							<B_autt><small><BOUCLE_autt(AUTEURS){id_article}{", "}>[(#NOM)]</BOUCLE_autt></small></B_autt>
+							<B_autt><small><BOUCLE_autt(AUTEURS){id_article}{affichagepublic=on}{", "}>[(#NOM)]</BOUCLE_autt></small></B_autt>
 							</BOUCLE_mp3>
 						</div>
 					</B_mp3>
 					<div class="auteur show-for-medium">
 						<span class="social-tags"></span>
-						<BOUCLE_EcrireAuteur(AUTEURS){id_article}{0,1}>
+						<BOUCLE_EcrireAuteur(AUTEURS){affichagepublic=on}{id_article}{0,1}>
 						<a class="texte-<INCLURE{fond=inclure/colorespace,id_secteur=#ID_SECTEUR}>" href="#URL_AUTEUR" onclick="if (jQuery.modalbox) {
 							jQuery.modalbox('[(#URL_AUTEUR|parametre_url{var_zajax,content})]');
 							return false;
@@ -63,7 +63,7 @@
 					<hr class="show-for-small-only" />
 					<div class="auteur show-for-small-only flexbox-center-center">
 						<span class="social-tags"></span>
-						<BOUCLE_EcrireAuteurSmallOnly(AUTEURS){id_article}{0,1}>
+						<BOUCLE_EcrireAuteurSmallOnly(AUTEURS){affichagepublic=on}{id_article}{0,1}>
 						<a class="texte-<INCLURE{fond=inclure/colorespace,id_secteur=#ID_SECTEUR}>" href="#URL_AUTEUR" onclick="if (jQuery.modalbox) {
 							jQuery.modalbox('[(#URL_AUTEUR|parametre_url{var_zajax,content})]');
 							return false;
